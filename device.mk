@@ -13,6 +13,10 @@ $(call inherit-product-if-exists, vendor/oneplus/dolby/oplusdolby.mk)
 # API level, the device has been commercially launched on
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# VINTF: FCM level 7 has no kernel requirements for 6.1, and a level 7 device
+# manifest may not declare a newer kernel level
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Audio
 PRODUCT_PACKAGES += \
     audio.primary.sm6150 \
